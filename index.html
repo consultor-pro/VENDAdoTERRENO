@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E30613">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Controle de recebíveis da venda do terreno">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Venda do Terreno">
+<title>Venda do Terreno</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WC Desenvolvimento de Software">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Venda do Terreno">
+<meta property="og:description" content="Parcelas, recebimentos e comprovantes da venda organizados em um só lugar.">
+<meta property="og:url" content="https://consultor-pro.github.io/VENDAdoTERRENO/">
+<meta property="og:image" content="https://consultor-pro.github.io/VENDAdoTERRENO/og-venda-do-terreno.jpg?v=2">
+<meta property="og:image:secure_url" content="https://consultor-pro.github.io/VENDAdoTERRENO/og-venda-do-terreno.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://consultor-pro.github.io/VENDAdoTERRENO/og-venda-do-terreno.jpg?v=2">
+<script id="wc-instalar">
+/* Tela "Instalar app" — aparece quando o link é aberto com ?instalar (botão do e-mail) */
+(function () {
+  var NOME = "Venda do Terreno", ICONE = "icons/icon-192.png?v=3", COR = "#E30613";
+  var q = new URLSearchParams(location.search);
+  if (!q.has('instalar')) return;
+  var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (instalado) return;
+  var dp = null, caixa = null;
+  var ua = navigator.userAgent;
+  var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /android/i.test(ua);
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; desenha(); });
+  window.addEventListener('appinstalled', function () { dp = null; desenha('ok'); });
+
+  function fechar() {
+    if (caixa) caixa.remove();
+    try { q.delete('instalar'); var s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}
+  }
+  function passos(lista) { return '<ol class="wci-ol">' + lista.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>'; }
+  function desenha(estado) {
+    if (!caixa) return;
+    var corpo;
+    if (estado === 'ok') {
+      corpo = '<p class="wci-p"><b>Pronto, app instalado!</b><br>Procure o ícone do ' + NOME + ' na tela inicial do celular ou na área de trabalho do computador.</p>' +
+              '<button class="wci-bt" data-f>Continuar</button>';
+    } else if (dp) {
+      corpo = '<p class="wci-p">Instale o app para abrir com um toque, direto da tela inicial, como qualquer aplicativo.</p>' +
+              '<button class="wci-bt" data-i>📲 Instalar agora</button>';
+    } else if (ios) {
+      corpo = '<p class="wci-p">No iPhone a instalação é feita pelo Safari, em 3 toques:</p>' +
+              passos(['Toque no botão <b>Compartilhar</b> <span class="wci-ic">⬆︎</span> na barra do Safari', 'Role e toque em <b>Adicionar à Tela de Início</b>', 'Toque em <b>Adicionar</b>']) +
+              '<p class="wci-obs">Abriu dentro do Gmail ou de outro app? Primeiro abra o link no <b>Safari</b>.</p>';
+    } else if (android) {
+      corpo = '<p class="wci-p">Para instalar no celular:</p>' +
+              passos(['Toque no menu <b>⋮</b> do Chrome (canto de cima)', 'Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>', 'Confirme em <b>Instalar</b>']) +
+              '<p class="wci-obs">Abriu dentro do Gmail? Toque em <b>⋮</b> e depois em <b>Abrir no Chrome</b>.</p>';
+    } else {
+      corpo = '<p class="wci-p">Para instalar no computador (Chrome ou Edge):</p>' +
+              passos(['Clique no ícone de <b>instalar</b> <span class="wci-ic">⊕</span> no fim da barra de endereço', 'ou abra o menu <b>⋮</b> e clique em <b>Instalar ' + NOME + '</b>']);
+    }
+    caixa.querySelector('.wci-corpo').innerHTML = corpo;
+    var bi = caixa.querySelector('[data-i]');
+    if (bi) bi.onclick = function () { dp.prompt(); dp.userChoice.then(function (r) { if (r.outcome === 'accepted') desenha('ok'); }); };
+    var bf = caixa.querySelector('[data-f]');
+    if (bf) bf.onclick = fechar;
+  }
+  function monta() {
+    var st = document.createElement('style');
+    st.textContent = '#wci{position:fixed;inset:0;z-index:2147483647;background:rgba(8,8,10,.86);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+      '#wci .wci-box{background:#fff;color:#1d1d1f;border-radius:22px;max-width:400px;width:100%;padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);border-top:6px solid #e10600}' +
+      '#wci img{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 16px rgba(0,0,0,.2)}' +
+      '#wci h2{margin:14px 0 6px;font-size:21px;line-height:1.25}' +
+      '#wci .wci-p{margin:0 0 14px;font-size:15px;line-height:1.45;color:#444}' +
+      '#wci .wci-ol{text-align:left;margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.5;color:#222}#wci .wci-ol li{margin-bottom:6px}' +
+      '#wci .wci-obs{font-size:13px;color:#777;margin:0 0 12px}#wci .wci-ic{display:inline-block;border:1px solid #ccc;border-radius:6px;padding:0 5px}' +
+      '#wci .wci-bt{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;color:#fff;background:' + COR + ';cursor:pointer;margin-bottom:8px}' +
+      '#wci .wci-nao{background:none;border:0;color:#777;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}' +
+      '#wci .wci-wc{margin-top:10px;font-size:11px;color:#999;letter-spacing:.3px}';
+    document.head.appendChild(st);
+    caixa = document.createElement('div');
+    caixa.id = 'wci';
+    caixa.innerHTML = '<div class="wci-box"><img src="' + ICONE + '" alt=""><h2>Instalar o ' + NOME + '</h2><div class="wci-corpo"></div>' +
+      '<button class="wci-nao" data-f2>Agora não, usar no navegador</button><div class="wci-wc">WC · Desenvolvimento de Software</div></div>';
+    document.body.appendChild(caixa);
+    caixa.querySelector('[data-f2]').onclick = fechar;
+    desenha();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
+})();
+</script>
+<link rel="manifest" href="manifest.json?v=5">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=3">
+<link rel="apple-touch-icon" href="icons/icon-180.png?v=3">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ LOGIN / PRIMEIRO ACESSO ============ -->
+<section id="tela-login" class="tela-login hidden">
+  <div class="login-box">
+    <img src="icons/logo.png" alt="Venda do Terreno" class="login-logo">
+    <h1 id="login-titulo">Entrar</h1>
+    <p id="login-sub" class="muted">Controle de recebíveis</p>
+    <form id="form-login" autocomplete="on">
+      <label>Usuário
+        <input id="lg-usuario" type="text" autocomplete="username" autocapitalize="none" required>
+      </label>
+      <label>Senha
+        <div class="senha-wrap">
+          <input id="lg-senha" type="password" autocomplete="current-password" required minlength="4">
+          <button type="button" class="olho" data-alvo="lg-senha" aria-label="Mostrar senha">👁</button>
+        </div>
+      </label>
+      <label id="wrap-confirma" class="hidden">Confirmar senha
+        <input id="lg-confirma" type="password" autocomplete="new-password" minlength="4">
+      </label>
+      <p id="login-erro" class="erro hidden"></p>
+      <button type="submit" class="btn btn-primario btn-bloco" id="btn-login">Entrar</button>
+    </form>
+    <button class="btn btn-outline btn-bloco btn-instalar hidden" type="button">📲 Instalar aplicativo</button>
+    <button id="btn-esqueci" class="link-btn hidden" type="button">Esqueci minha senha</button>
+    <p class="muted pequeno">Por segurança, a sessão encerra automaticamente 6 horas após o login.</p>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <header class="topo">
+    <div class="topo-inner">
+      <img src="icons/logo.png" alt="" class="topo-logo">
+      <div class="topo-txt">
+        <strong id="topo-titulo">Início</strong>
+        <span id="topo-sessao" class="pequeno"></span>
+      </div>
+      <button class="icone-btn btn-instalar hidden" type="button" title="Instalar app">📲</button>
+      <button id="btn-sair-topo" class="icone-btn" type="button" title="Sair">⏻</button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="conteudo"></main>
+
+  <nav class="nav-inferior">
+    <div class="nav-inner">
+      <button data-view="inicio" class="ativo"><span>🏠</span>Início</button>
+      <button data-view="parcelas"><span>💰</span>Parcelas</button>
+      <button data-view="contratos"><span>📄</span>Contratos</button>
+      <button data-view="ajustes"><span>⚙️</span>Ajustes</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ============ MODAL / BOTTOM SHEET ============ -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-fundo" data-fechar></div>
+  <div class="modal-folha">
+    <div class="modal-cab">
+      <strong id="modal-titulo"></strong>
+      <button class="icone-btn" data-fechar aria-label="Fechar">✕</button>
+    </div>
+    <div id="modal-corpo" class="modal-corpo"></div>
+  </div>
+</div>
+
+<!-- Visualizador de imagem -->
+<div id="visor" class="visor hidden">
+  <button class="icone-btn visor-fechar" aria-label="Fechar">✕</button>
+  <img id="visor-img" alt="Comprovante">
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<section id="relatorio" class="relatorio" aria-hidden="true"></section>
+<input type="file" id="input-arquivo" accept="image/*,application/pdf" class="hidden">
+<input type="file" id="input-backup" accept="application/json,.json,text/plain,.txt" class="hidden">
+
+<script src="app.js"></script>
+</body>
+</html>
